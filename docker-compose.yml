@@ -1,0 +1,23 @@
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: aggregator-postgres
+    environment:
+      POSTGRES_DB: igaming_aggregator
+      POSTGRES_USER: wallet_user
+      POSTGRES_PASSWORD: wallet_pass
+    ports:
+      - "5433:5432"
+
+  app:
+    build: ../../../../../../provider-aggregator/src/main/java/com/igaming/provider_aggregator
+    container_name: igaming-provider-aggregator
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/igaming_aggregator
+      SPRING_DATASOURCE_USERNAME: wallet_user
+      SPRING_DATASOURCE_PASSWORD: wallet_pass
+    depends_on:
+      - postgres
